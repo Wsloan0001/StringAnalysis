@@ -1,0 +1,17 @@
+﻿@model StringAnalyzeProject.Models.TextAnalysisModel;
+@{
+}
+<div>
+    <p>Character Count: @Model.CharacterCount</p>
+    @foreach (var charFreq in Model.CharacterFrequency ?? new Dictionary<char, int>())
+    {
+        <div>
+            <label for="@charFreq.Key">@charFreq.Key total: @charFreq.Value</label>
+            <meter id="@charFreq.Key" value="@charFreq.Value" max="@Model.CharacterCount">
+                @charFreq.Key: @charFreq.Value
+            </meter>
+            <!-- Percentage -->
+            <span>@(Math.Round((double)charFreq.Value / Model.CharacterCount * 100, 2))%</span>
+        </div>
+    }
+</div>

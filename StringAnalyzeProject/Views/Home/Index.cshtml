@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Text Analysis</h1>
+    <p>Enter text to be analyzed to count character frequencies</p>
+    <form id="textAnalysisForm" asp-controller="Home" asp-action="Index" method="post">
+        @Html.AntiForgeryToken()
+        <input type="text" name="inputText" class="form-control" placeholder="Enter text to be analyzed" required />
+        <button style="margin-top: 10px;" type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
+
+<!-- Display the analysis results partial view -->
+<div id="partialContainer">
+</div>
+
+@section Scripts {
+    <script>
+        const form = document.getElementById("textAnalysisForm");
+        const container = document.getElementById("partialContainer");
+
+        if (form instanceof HTMLFormElement && container) {
+            form.addEventListener("submit", async function (e) {
+                e.preventDefault();
+
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form)
+                });
+
+                if (response.ok) {
+                    container.innerHTML = await response.text();
+                }
+            });
+        }
+    </script>
+}

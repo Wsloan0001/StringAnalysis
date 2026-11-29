@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="StringAnalyzeProject/StringAnalyzeProject.csproj" />
+  <Project Path="StringAnalyzeProjectTests/StringAnalyzeProjectTests.csproj" />
+</Solution>
