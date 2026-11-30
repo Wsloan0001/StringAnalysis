@@ -13,10 +13,12 @@ namespace StringAnalyzeProject.Services
                 .GroupBy(c => c)
                 .ToDictionary(g => g.Key, g => g.Count());
 
+            var sortedFrequency = new SortedDictionary<char, int>(characterFrequency);
+
             var analysisResult = new TextAnalysisModel
             {
                 CharacterCount = characterFrequency.Values.Sum(),
-                CharacterFrequency = characterFrequency
+                CharacterFrequency = sortedFrequency
             };
 
             return analysisResult;

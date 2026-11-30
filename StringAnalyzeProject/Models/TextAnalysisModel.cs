@@ -3,6 +3,6 @@
     public class TextAnalysisModel
     {
         public int CharacterCount { get; set; }
-        public Dictionary<char, int>? CharacterFrequency { get; set; }
+        public SortedDictionary<char, int>?   CharacterFrequency { get; set; }
     }
 }

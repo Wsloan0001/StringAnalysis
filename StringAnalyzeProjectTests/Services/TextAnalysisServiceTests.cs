@@ -19,7 +19,7 @@ namespace StringAnalyzeProject.UnitTests
             // Arrange
             string inputText = "Hello TrapWire!";
             var expectedCharacterCount = 10;
-            var expectedCharacterFrequency = new Dictionary<char, int>
+            var expectedCharacterFrequency = new SortedDictionary<char, int>
             {
                 { 'h', 1 },
                 { 'e', 2 },
@@ -52,7 +52,7 @@ namespace StringAnalyzeProject.UnitTests
             // Arrange
             string inputText = "a Bb CcC DdDd !@ Eeeee";
             var expectedCharacterCount = 15;
-            var expectedCharacterFrequency = new Dictionary<char, int>
+            var expectedCharacterFrequency = new SortedDictionary<char, int>
             {
                 { 'a', 1 },
                 { 'b', 2 },
@@ -80,7 +80,7 @@ namespace StringAnalyzeProject.UnitTests
             // Arrange
             string inputText = "";
             var expectedCharacterCount = 0;
-            var expectedCharacterFrequency = new Dictionary<char, int>();
+            var expectedCharacterFrequency = new SortedDictionary<char, int>();
             _textAnalysisServiceMock.Setup(service => service.AnalyzeTextAsync(inputText))
                 .ReturnsAsync(new Models.TextAnalysisModel
                 {
@@ -101,7 +101,7 @@ namespace StringAnalyzeProject.UnitTests
             // Arrange
             string inputText = "   ";
             var expectedCharacterCount = 0;
-            var expectedCharacterFrequency = new Dictionary<char, int>();
+            var expectedCharacterFrequency = new SortedDictionary<char, int>();
             _textAnalysisServiceMock.Setup(service => service.AnalyzeTextAsync(inputText))
                 .ReturnsAsync(new Models.TextAnalysisModel
                 {
@@ -122,7 +122,7 @@ namespace StringAnalyzeProject.UnitTests
             // Arrange
             string inputText = "!@#$%^&*()";
             var expectedCharacterCount = 0;
-            var expectedCharacterFrequency = new Dictionary<char, int>();
+            var expectedCharacterFrequency = new SortedDictionary<char, int>();
             _textAnalysisServiceMock.Setup(service => service.AnalyzeTextAsync(inputText))
                 .ReturnsAsync(new Models.TextAnalysisModel
                 {

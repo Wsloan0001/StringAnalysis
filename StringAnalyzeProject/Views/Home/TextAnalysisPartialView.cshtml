@@ -3,7 +3,7 @@
 }
 <div>
     <p>Character Count: @Model.CharacterCount</p>
-    @foreach (var charFreq in Model.CharacterFrequency ?? new Dictionary<char, int>())
+    @foreach (var charFreq in Model.CharacterFrequency ?? new SortedDictionary<char, int>())
     {
         <div>
             <label for="@charFreq.Key">@charFreq.Key total: @charFreq.Value</label>
